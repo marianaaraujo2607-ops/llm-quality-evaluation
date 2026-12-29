@@ -4,6 +4,9 @@ Quality evaluation of a customer support assistant for a fictional online store.
 The assistant answers from policy documents; this project decides whether it is
 reliable enough to release.
 
+The focus of this project is the evaluation system, not the assistant. The assistant
+is the system under test, and its open defects are findings of the evaluation.
+
 **Current decision: NO-GO** ([release report](docs/release-report.md))
 
 ## How it works
