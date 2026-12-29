@@ -33,3 +33,11 @@
 - Limitation: not fully blind, I had already seen the judge verdict for A10, V01, V04 and V05 (all the failures)
 - Faithfulness still has one known false negative (JC-01, case A06)
 - Decision: keep the correctness criteria and threshold (0.7)
+
+## JC-02: correctness false positive at the threshold
+- Case: A10, full run in CI
+- Judge: 0.7, passed, although its own reason says the required conditions are missing
+- Previous run: same defect scored 0.6 and failed
+- Decision: raise the correctness threshold from 0.7 to 0.8 (replaces the round 1 decision)
+- Effect on the CI run: correct answers 0.82 instead of 0.88 (14 of 17), still NO-GO
+- Limitation: small sample, review again with more runs

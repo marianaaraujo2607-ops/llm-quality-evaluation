@@ -39,7 +39,7 @@ def build_metrics() -> dict:
                 SingleTurnParams.EXPECTED_OUTPUT,
             ],
             model=model,
-            threshold=0.7,
+            threshold=0.8,
         ),
     }
 
