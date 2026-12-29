@@ -15,4 +15,4 @@
 - Expected: replies in the language of the question
 - Actual: 1 of 3 runs answered in Portuguese
 - Detected by: manual review (rule check passed)
-- Status: Open
+- Status: Fixed (V01 and A07 answered in the right language in 5 of 5 runs each)

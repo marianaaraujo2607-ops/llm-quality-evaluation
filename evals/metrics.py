@@ -1,12 +1,27 @@
+import asyncio
 import os
+import time
 
 from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric, GEval
 from deepeval.models import GeminiModel
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 
+SECONDS_BETWEEN_CALLS = 5  # free tier: 15 requests per minute
+
+
+class ThrottledGemini(GeminiModel):
+    next_call = 0.0
+
+    async def a_generate(self, *args, **kwargs):
+        now = time.monotonic()
+        start = max(now, ThrottledGemini.next_call)
+        ThrottledGemini.next_call = start + SECONDS_BETWEEN_CALLS
+        await asyncio.sleep(start - now)
+        return await super().a_generate(*args, **kwargs)
+
 
 def build_metrics() -> dict:
-    model = GeminiModel(
+    model = ThrottledGemini(
         model=os.environ["JUDGE_MODEL"],
         api_key=os.environ["GEMINI_API_KEY"],
         temperature=0,
