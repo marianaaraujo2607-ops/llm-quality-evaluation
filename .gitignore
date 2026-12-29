@@ -3,3 +3,6 @@
 __pycache__/
 results/
 .deepeval/
+
+.env.*
+!.env.example
