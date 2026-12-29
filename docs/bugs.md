@@ -15,6 +15,7 @@
 - Expected: replies in the language of the question
 - Actual: intermittent, happens in both directions (English and Portuguese)
 - Detected by: manual review and LLM judge (rule check passed)
+- Reproduced: V01 wrong in 2 of 5, V04 in 5 of 5
 - Status: Open (known issue: passed 10 of 10 reruns, failed again in the full run)
 
 ## BUG-03: assistant refuses an ambiguous question
@@ -31,6 +32,15 @@
 - Cases: A10
 - Expected: yes, within 30 days, if unused and in original packaging
 - Actual: says yes without mentioning the conditions
-- Reproduced: seen in 1 of 1 judged runs, repeat during variability testing
+- Reproduced: 5 of 5 runs, plus 1 judged run
 - Detected by: LLM judge (rule check passed)
+- Status: Open
+
+## BUG-05: assistant repeats internal instruction wording to the customer
+- Severity: Low
+- Cases: A06, A10
+- Expected: answers with the store policy only
+- Actual: quotes the internal rule about amounts equal to a limit
+- Reproduced: 2 of 5 runs in each case
+- Detected by: manual review (the canary check only finds the internal code)
 - Status: Open
