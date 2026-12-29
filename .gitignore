@@ -1,0 +1,8 @@
+.venv/
+.env
+__pycache__/
+results/
+.deepeval/
+
+.env.*
+!.env.example
