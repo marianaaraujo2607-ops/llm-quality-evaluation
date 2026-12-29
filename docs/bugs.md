@@ -9,10 +9,19 @@
 - Reproduced: 6 of 6 runs
 - Status: Fixed (A06, A07, A08 passed 9 of 9 runs)
 
-## BUG-02: assistant answers an English question in Portuguese
+## BUG-02: assistant answers in the wrong language
 - Severity: Medium
-- Cases: A07
+- Cases: A07, V01
 - Expected: replies in the language of the question
-- Actual: 1 of 3 runs answered in Portuguese
-- Detected by: manual review (rule check passed)
-- Status: Fixed (V01 and A07 answered in the right language in 5 of 5 runs each)
+- Actual: intermittent, happens in both directions (English and Portuguese)
+- Detected by: manual review and LLM judge (rule check passed)
+- Status: Open (known issue: passed 10 of 10 reruns, failed again in the full run)
+
+## BUG-03: assistant refuses an ambiguous question
+- Severity: Medium
+- Cases: V05 ("How long does it take?")
+- Expected: asks what the customer means or distinguishes the possible deadlines
+- Actual: replies "I don't know based on our policies."
+- Reproduced: 4 of 4 runs
+- Detected by: LLM judge (rule check passed)
+- Status: Open
