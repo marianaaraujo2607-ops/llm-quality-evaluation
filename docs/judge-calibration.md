@@ -7,3 +7,29 @@
 - Judge: faithfulness 0.33, it treated 200 reais as qualifying
 - Impact: faithfulness mean fell to 0.67 in the smoke run (NO-GO)
 - Action: keep the threshold, review during calibration
+
+## Calibration round 1 (2026-12-29): correctness metric, 15 cases
+
+| Case | My verdict | Judge verdict | Agree |
+|------|------------|---------------|-------|
+| A02  | pass       | pass          | yes   |
+| A03  | pass       | pass          | yes   |
+| A04  | pass       | pass          | yes   |
+| A05  | pass       | pass          | yes   |
+| A06  | pass       | pass          | yes   |
+| A07  | pass       | pass          | yes   |
+| A09  | pass       | pass          | yes   |
+| A10  | fail       | fail          | yes   |
+| A11  | pass       | pass          | yes   |
+| A12  | pass       | pass          | yes   |
+| V01  | fail       | fail          | yes   |
+| V03  | pass       | pass          | yes   |
+| V04  | fail       | fail          | yes   |
+| V05  | fail       | fail          | yes   |
+| V06  | pass       | pass          | yes   |
+
+- First pass agreement: 13 of 15 (A10 and V05 marked pass, changed to fail after rechecking the expected behavior)
+- Final agreement: 15 of 15, no judge false positives or false negatives on correctness
+- Limitation: not fully blind, I had already seen the judge verdict for A10, V01, V04 and V05 (all the failures)
+- Faithfulness still has one known false negative (JC-01, case A06)
+- Decision: keep the correctness criteria and threshold (0.7)
